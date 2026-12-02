@@ -1011,6 +1011,109 @@
   right: -56px;
 }
 
+/* Visor con Zoom dentro de CertificateModal */
+.cert-modal__viewer {
+  position: relative;
+  background-color: var(--bg-surface);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--border-subtle);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.cert-modal__img {
+  max-width: 100%;
+  max-height: 54vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  border-radius: 4px;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.cert-modal__zoom-bar {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background-color: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.cert-modal__zoom-btn,
+.cert-modal__zoom-level {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  transition: background-color var(--transition-fast), opacity var(--transition-fast);
+}
+
+.cert-modal__zoom-btn {
+  width: 32px;
+  height: 32px;
+  font-size: 0.85rem;
+}
+
+.cert-modal__zoom-level {
+  min-width: 50px;
+  height: 32px;
+  padding: 0 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.cert-modal__zoom-btn:hover:not(:disabled),
+.cert-modal__zoom-level:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+.cert-modal__zoom-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .cert-modal__viewer {
+    padding: 12px;
+  }
+  .cert-modal__img {
+    max-height: 48vh;
+  }
+  .cert-modal__zoom-bar {
+    right: 8px;
+    bottom: 8px;
+  }
+  .cert-modal__zoom-btn {
+    width: 36px;
+    height: 36px;
+  }
+  .cert-modal__zoom-level {
+    height: 36px;
+    font-size: 0.8rem;
+  }
+}
+
 /* 8. Admin Panel */
 .admin-backdrop {
   position: fixed;
